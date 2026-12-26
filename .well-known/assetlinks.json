@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "no.fiskeappen",
+    "sha256_cert_fingerprints": ["71:91:DF:27:0F:01:F9:90:30:22:DF:BC:CE:9C:FC:BD:FC:F3:22:D2:D6:BB:66:BC:C9:35:F1:15:69:DD:8F:A6"]
+  }
+}]
