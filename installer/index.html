@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Installer Fiskeappen</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#071a21;color:#e8f1f3;font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:28px;margin:0 0 6px}
+p.lead{color:#a9c7cf;margin:0 0 22px}
+ol{padding-left:0;list-style:none;counter-reset:s;margin:0}
+li{counter-increment:s;background:#0d2a33;border-radius:14px;padding:14px 16px 14px 56px;margin:0 0 12px;position:relative}
+li:before{content:counter(s);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:#ff6a2b;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+b{color:#fff}
+.btn{display:block;text-align:center;background:#ff6a2b;color:#fff;font-weight:700;font-size:19px;text-decoration:none;border-radius:14px;padding:16px;margin:10px 0 0}
+.btn.sec{background:#1d4a57}
+.note{color:#a9c7cf;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Fiskeappen</h1>
+<p class="lead">For gjengen. Du logger inn med Google-kontoen din, og bare de fire i gjengen slipper inn.</p>
+
+<section id="android">
+<ol>
+<li>Trykk knappen og last ned app-fila. Spør telefonen om fila kan være skadelig, trykker du <b>Last ned likevel</b>.
+<a class="btn" href="https://github.com/HC1595/fiske-gps/releases/download/app/fiskeappen.apk">Last ned Fiskeappen</a></li>
+<li>Åpne fila når den er lastet ned, og trykk <b>Installer</b>. Spør telefonen om tillatelse, trykker du <b>Innstillinger</b>, slår på <b>Tillat fra denne kilden</b> og går tilbake.<br><span class="note">Har du en eldre Fiskeappen fra før, legger den nye seg oppå den gamle. Fangstene blir ikke borte.</span></li>
+<li>Åpne <b>Fiskeappen</b>, logg inn med Google og trykk <b>Koble widgeten</b>.</li>
+<li>Legg widgeten på startskjermen: hold fingeren på en tom plass, trykk <b>Widgets</b>, finn <b>Fiskeappen</b> og dra <b>Fiskevær</b> ut. Gjør den gjerne bred (5 × 4).</li>
+<li>Har du et gammelt Fiskeappen-ikon med <b>runde hjørner</b> i tillegg, er det den gamle nettappen. Hold fingeren på det og velg <b>Avinstaller</b>.</li>
+</ol>
+</section>
+
+<section id="ios" hidden>
+<ol>
+<li>Åpne Fiskeappen i <b>Safari</b>.
+<a class="btn" href="https://hc1595.github.io/fiske-gps/app/">Åpne Fiskeappen</a></li>
+<li>Logg inn med Google.</li>
+<li>Trykk <b>Del</b>-knappen (firkanten med pil opp) og så <b>Legg til på Hjem-skjerm</b>.</li>
+</ol>
+<p class="note">Widgeten Fiskevær finnes bare på Android.</p>
+</section>
+
+<p class="note" id="swap"><a href="#" style="color:#ffb38f" onclick="t();return false">Har du iPhone? Trykk her.</a></p>
+</main>
+<script>
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function t(){ios=!ios;show();}
+function show(){document.getElementById('android').hidden=ios;document.getElementById('ios').hidden=!ios;
+document.querySelector('#swap a').textContent=ios?'Har du Android? Trykk her.':'Har du iPhone? Trykk her.';}
+show();
+</script>
+</body>
+</html>
